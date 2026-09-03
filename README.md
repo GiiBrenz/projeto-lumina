@@ -1,25 +1,16 @@
-# 🌟 Lumina: Gestão e Cuidado Humanizado
+# React + Vite
 
-> Plataforma de software voltada para o terceiro setor, auxiliando Instituições de Longa Permanência para Idosos (ILPIs) na gestão de saúde e suprimentos.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 💻 Sobre o Projeto
-O Lumina é um projeto de extensão desenvolvido para substituir o controle manual em papel por um prontuário eletrônico integrado e um sistema de gestão de estoque inteligente. Nosso objetivo é reduzir o desperdício de medicamentos por vencimento e melhorar a comunicação entre a equipe multidisciplinar, permitindo que os profissionais foquem 100% no bem-estar dos residentes.
+Currently, two official plugins are available:
 
-## 🚀 Principais Funcionalidades
-* **Prontuário Digital:** Registro padronizado da evolução clínica e medições diárias dos pacientes.
-* **Estoque Inteligente:** Alertas visuais para medicamentos com estoque baixo ou próximos da data de validade.
-* **Painel de Controle:** Dashboard com horários de medicação integrados para facilitar a rotina ágil dos cuidadores.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 🛠️ Tecnologias Utilizadas
-* **Front-End:** JavaScript, HTML5, CSS3
-* **Banco de Dados:** MySQL
-* **Back-End:** (A definir - arquitetura Cliente-Servidor)
+## React Compiler
 
-## 👥 Equipe de Desenvolvimento
-Este projeto está sendo construído colaborativamente pelas seguintes frentes:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-* **Geovanna** - Front-End & UX/UI
-* **Pedro** - Back-End & Infraestrutura
-* **Grazi** - 
-* **Isa** - 
-* **Lilian** - 
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
