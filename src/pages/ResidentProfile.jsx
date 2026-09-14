@@ -1,9 +1,22 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { mockPaciente } from '../data/mocks';
 
 const ResidentProfile = () => {
+  const navigate = useNavigate();
+
   return (
     <>
+      {/* Botão de Voltar */}
+      <div style={{ marginBottom: '15px' }}>
+        <button 
+          onClick={() => navigate('/residentes')} 
+          style={{ background: 'none', border: 'none', color: '#555', cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold' }}
+        >
+          &lt; Voltar para a lista
+        </button>
+      </div>
+
       <div className="page-header">
         <div>
           <h1 style={{margin: '0 0 5px 0'}}>{mockPaciente.nome}</h1>
@@ -48,4 +61,5 @@ const ResidentProfile = () => {
     </>
   );
 };
+
 export default ResidentProfile;

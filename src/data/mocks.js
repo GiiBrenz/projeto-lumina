@@ -1,3 +1,10 @@
+export const mockPacientesLista = [
+  { id: 1, nome: "Maria dos Santos", idade: 82, quarto: "102 - Leito A", status: "Ativo", iniciais: "MS", cor: "#A8E6CF" },
+  { id: 2, nome: "João Pereira", idade: 78, quarto: "105 - Leito B", status: "Ativo", iniciais: "JP", cor: "#FFD3B6" },
+  { id: 3, nome: "Ana Lucia", idade: 85, quarto: "110 - Leito A", status: "Internada", iniciais: "AL", cor: "#F3F4F6" },
+  { id: 4, nome: "Carlos Magno", idade: 90, quarto: "112 - Leito C", status: "Ativo", iniciais: "CM", cor: "#A8E6CF" }
+];
+
 export const mockPaciente = {
   nome: "Maria dos Santos",
   idade: 82,
