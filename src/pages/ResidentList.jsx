@@ -31,7 +31,7 @@ const ResidentsList = () => {
       <div className="page-header">
         <h2>Idosos Residentes</h2>
         <div className="header-actions">
-          <button className="btn btn-primary" onClick={() => navigate('/residentes/novo')}>
+          <button type="button" className="btn btn-primary" onClick={() => navigate('/residentes/novo')}>
             + Cadastrar Idoso
           </button>
         </div>
@@ -40,7 +40,7 @@ const ResidentsList = () => {
       {erro && (
         <div className="alert alert-error" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span>{erro}</span>
-          <button className="btn btn-outline btn-sm" onClick={recarregarDados}>
+          <button type="button" className="btn btn-outline btn-sm" onClick={recarregarDados}>
             Tentar novamente
           </button>
         </div>
