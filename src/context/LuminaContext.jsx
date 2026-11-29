@@ -3,22 +3,6 @@ import { api } from '../services/api';
 
 const LuminaContext = createContext(null);
 
-const buscarDadosDaApi = async () => {
-  const [listaPacientes, listaMedicacoes, listaOcorrencias, listaAgenda] = await Promise.all([
-    api.getPacientes(),
-    api.getMedicacoes(),
-    api.getOcorrencias(),
-    api.getAgenda()
-  ]);
-
-  return {
-    listaPacientes: listaPacientes || [],
-    listaMedicacoes: listaMedicacoes || [],
-    listaOcorrencias: listaOcorrencias || [],
-    listaAgenda: listaAgenda || []
-  };
-};
-
 export const LuminaProvider = ({ children }) => {
   const [usuario, setUsuario] = useState(() => api.getCurrentUser());
   const [pacientes, setPacientes] = useState([]);
@@ -32,11 +16,11 @@ export const LuminaProvider = ({ children }) => {
     setCarregando(true);
     setErro('');
     try {
-      const dados = await buscarDadosDaApi();
-      setPacientes(dados.listaPacientes);
-      setMedicacoes(dados.listaMedicacoes);
-      setOcorrencias(dados.listaOcorrencias);
-      setAgenda(dados.listaAgenda);
+      const dados = await api.getDadosCompletos();
+      setPacientes(dados.pacientes);
+      setMedicacoes(dados.medicacoes);
+      setOcorrencias(dados.ocorrencias);
+      setAgenda(dados.agenda);
     } catch (err) {
       setErro(err.message || 'Não foi possível carregar os dados do servidor.');
     } finally {
@@ -49,13 +33,14 @@ export const LuminaProvider = ({ children }) => {
 
     let ativo = true;
 
-    buscarDadosDaApi()
+    api
+      .getDadosCompletos()
       .then((dados) => {
         if (!ativo) return;
-        setPacientes(dados.listaPacientes);
-        setMedicacoes(dados.listaMedicacoes);
-        setOcorrencias(dados.listaOcorrencias);
-        setAgenda(dados.listaAgenda);
+        setPacientes(dados.pacientes);
+        setMedicacoes(dados.medicacoes);
+        setOcorrencias(dados.ocorrencias);
+        setAgenda(dados.agenda);
         setErro('');
       })
       .catch((err) => {
@@ -100,11 +85,9 @@ export const LuminaProvider = ({ children }) => {
   };
 
   const registrarAlta = async (id, dataAlta, motivoAlta) => {
-    const atualizado = await api.registrarAlta(id, {
-      status: 'Alta',
-      data_alta: dataAlta,
-      motivo_alta: motivoAlta
-    });
+    const paciente = pacientes.find((p) => Number(p.id) === Number(id));
+    if (!paciente) throw new Error('Paciente não encontrado.');
+    const atualizado = await api.registrarAlta(paciente, dataAlta, motivoAlta);
     setPacientes((prev) => prev.map((p) => (Number(p.id) === Number(id) ? atualizado : p)));
     return atualizado;
   };
@@ -123,8 +106,10 @@ export const LuminaProvider = ({ children }) => {
 
   const adicionarPrescricao = async (dadosPrescricao) => {
     const criada = await api.createMedicacao(dadosPrescricao);
-    setMedicacoes((prev) => [...prev, criada]);
-    return criada;
+    const pac = pacientes.find((p) => Number(p.id) === Number(dadosPrescricao.paciente_id));
+    const comNome = { ...criada, paciente_nome: pac?.nome || '' };
+    setMedicacoes((prev) => [...prev, comNome]);
+    return comNome;
   };
 
   const atualizarDose = async (id, novoStatus, motivoRecusa = '') => {
@@ -132,17 +117,29 @@ export const LuminaProvider = ({ children }) => {
       status: novoStatus,
       motivo_recusa: motivoRecusa
     });
-    setMedicacoes((prev) => prev.map((m) => (Number(m.id) === Number(id) ? atualizada : m)));
+    setMedicacoes((prev) =>
+      prev.map((m) =>
+        Number(m.id) === Number(id)
+          ? {
+              ...m,
+              status: atualizada.status,
+              nota: motivoRecusa ? `Motivo da recusa: ${motivoRecusa}` : m.nota
+            }
+          : m
+      )
+    );
     return atualizada;
   };
 
   const adicionarOcorrencia = async ({ texto, pacienteId }) => {
-    const criada = await api.createOcorrencia({
-      texto: texto.trim(),
-      paciente_id: pacienteId ? Number(pacienteId) : null
-    });
-    setOcorrencias((prev) => [criada, ...prev]);
-    return criada;
+    const criada = await api.createOcorrencia({ texto, pacienteId });
+    const pac = pacientes.find((p) => Number(p.id) === Number(pacienteId));
+    const comNome = {
+      ...criada,
+      paciente_nome: pac ? `${pac.nome}${pac.quarto ? ` (${pac.quarto})` : ''}` : ''
+    };
+    setOcorrencias((prev) => [comNome, ...prev]);
+    return comNome;
   };
 
   const adicionarTarefaAgenda = async (dadosTarefa) => {

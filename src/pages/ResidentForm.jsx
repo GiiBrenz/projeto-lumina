@@ -7,25 +7,17 @@ const montarEstadoInicial = (paciente) => ({
   cpf: paciente?.cpf || '',
   data_nascimento: paciente?.data_nascimento || '',
   sexo: paciente?.sexo || 'Feminino',
-  peso: paciente?.peso || '',
-  altura: paciente?.altura || '',
   quarto: paciente?.quarto || '',
-  status: paciente?.status || 'Ativo',
-  data_admissao: paciente?.data_admissao || new Date().toISOString().slice(0, 10),
-  convenio_nome: paciente?.convenio?.nome || '',
-  convenio_plano: paciente?.convenio?.plano || '',
-  convenio_carteirinha: paciente?.convenio?.numero_carteirinha || '',
+  diagnostico_principal: paciente?.diagnostico_principal || '',
+  data_admissao: new Date().toISOString().slice(0, 10),
   resp_nome: paciente?.emergencia?.nome || '',
+  resp_cpf: paciente?.emergencia?.cpf || '',
   resp_parentesco: paciente?.emergencia?.parentesco || '',
   resp_telefone: paciente?.emergencia?.telefone || '',
-  resp_endereco: paciente?.emergencia?.endereco || '',
-  restricoes_texto: (paciente?.restricoes || []).join(', '),
   sintomas_texto: (paciente?.sintomas || []).join(', '),
   medicacoes_texto: (paciente?.medicacoes || []).join('\n'),
   rotina_alimentacao: paciente?.rotina?.alimentacao || '',
-  rotina_sono: paciente?.rotina?.sono || '',
-  rotina_higiene: paciente?.rotina?.higiene || '',
-  rotina_mobilidade: paciente?.rotina?.mobilidade || ''
+  rotina_sono: paciente?.rotina?.sono || ''
 });
 
 const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
@@ -74,31 +66,22 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
       cpf: form.cpf.trim(),
       data_nascimento: form.data_nascimento,
       sexo: form.sexo,
-      peso: form.peso.trim(),
-      altura: form.altura.trim(),
       quarto: form.quarto.trim(),
-      status: form.status,
+      diagnostico_principal: form.diagnostico_principal.trim(),
       data_admissao: form.data_admissao,
-      convenio: {
-        nome: form.convenio_nome.trim(),
-        plano: form.convenio_plano.trim(),
-        numero_carteirinha: form.convenio_carteirinha.trim()
-      },
+      resp_cpf: form.resp_cpf.trim(),
       emergencia: {
         nome: form.resp_nome.trim(),
+        cpf: form.resp_cpf.trim(),
         parentesco: form.resp_parentesco.trim(),
-        telefone: form.resp_telefone.trim(),
-        endereco: form.resp_endereco.trim()
+        telefone: form.resp_telefone.trim()
       },
       alergias,
-      restricoes: quebrarLista(form.restricoes_texto, ','),
       sintomas: quebrarLista(form.sintomas_texto, ','),
       medicacoes: quebrarLista(form.medicacoes_texto, '\n'),
       rotina: {
         alimentacao: form.rotina_alimentacao.trim(),
-        sono: form.rotina_sono.trim(),
-        higiene: form.rotina_higiene.trim(),
-        mobilidade: form.rotina_mobilidade.trim()
+        sono: form.rotina_sono.trim()
       }
     };
 
@@ -120,8 +103,8 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
   return (
     <>
       <div>
-        <button className="btn-link" onClick={() => navigate(-1)}>
-          &lt; Voltar
+        <button type="button" className="btn-link" onClick={() => navigate(-1)}>
+          {'< Voltar'}
         </button>
       </div>
 
@@ -146,7 +129,7 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
               />
             </div>
             <div className="input-group">
-              <label>CPF *</label>
+              <label>CPF do Residente *</label>
               <input
                 type="text"
                 className="input-control"
@@ -182,21 +165,6 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
               </select>
             </div>
             <div className="input-group">
-              <label>Status</label>
-              <select
-                className="input-control"
-                value={form.status}
-                onChange={(e) => atualizarCampo('status', e.target.value)}
-              >
-                <option value="Ativo">Ativo</option>
-                <option value="Internada">Internada</option>
-                <option value="Alta">Alta</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid-3">
-            <div className="input-group">
               <label>Quarto / Leito *</label>
               <input
                 type="text"
@@ -207,29 +175,20 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
                 required
               />
             </div>
-            <div className="input-group">
-              <label>Peso</label>
-              <input
-                type="text"
-                className="input-control"
-                placeholder="Ex.: 62 kg"
-                value={form.peso}
-                onChange={(e) => atualizarCampo('peso', e.target.value)}
-              />
-            </div>
-            <div className="input-group">
-              <label>Altura</label>
-              <input
-                type="text"
-                className="input-control"
-                placeholder="Ex.: 1,60 m"
-                value={form.altura}
-                onChange={(e) => atualizarCampo('altura', e.target.value)}
-              />
-            </div>
           </div>
 
-          <div className="grid-3">
+          <div className="grid-2">
+            <div className="input-group">
+              <label>Diagnóstico Principal *</label>
+              <input
+                type="text"
+                className="input-control"
+                placeholder="Ex.: Hipertensão Arterial Sistêmica"
+                value={form.diagnostico_principal}
+                onChange={(e) => atualizarCampo('diagnostico_principal', e.target.value)}
+                required
+              />
+            </div>
             <div className="input-group">
               <label>Data de Admissão</label>
               <input
@@ -239,31 +198,12 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
                 onChange={(e) => atualizarCampo('data_admissao', e.target.value)}
               />
             </div>
-            <div className="input-group">
-              <label>Convênio</label>
-              <input
-                type="text"
-                className="input-control"
-                placeholder="Ex.: Unimed / SUS"
-                value={form.convenio_nome}
-                onChange={(e) => atualizarCampo('convenio_nome', e.target.value)}
-              />
-            </div>
-            <div className="input-group">
-              <label>Nº da Carteirinha</label>
-              <input
-                type="text"
-                className="input-control"
-                value={form.convenio_carteirinha}
-                onChange={(e) => atualizarCampo('convenio_carteirinha', e.target.value)}
-              />
-            </div>
           </div>
         </div>
 
         <div className="card">
           <h3 className="card-title">2. Responsável / Contato de Emergência</h3>
-          <div className="grid-3">
+          <div className="grid-2">
             <div className="input-group">
               <label>Nome do Responsável *</label>
               <input
@@ -274,6 +214,20 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
                 required
               />
             </div>
+            <div className="input-group">
+              <label>CPF do Responsável *</label>
+              <input
+                type="text"
+                className="input-control"
+                placeholder="000.000.000-00"
+                value={form.resp_cpf}
+                onChange={(e) => atualizarCampo('resp_cpf', e.target.value)}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="grid-2">
             <div className="input-group">
               <label>Grau de Parentesco *</label>
               <input
@@ -296,17 +250,6 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
                 required
               />
             </div>
-          </div>
-
-          <div className="input-group">
-            <label>Endereço do Responsável</label>
-            <input
-              type="text"
-              className="input-control"
-              placeholder="Rua, número, bairro e cidade"
-              value={form.resp_endereco}
-              onChange={(e) => atualizarCampo('resp_endereco', e.target.value)}
-            />
           </div>
         </div>
 
@@ -359,34 +302,22 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
             </div>
           )}
 
-          <div className="grid-2">
-            <div className="input-group">
-              <label>Restrições Alimentares (separadas por vírgula)</label>
-              <input
-                type="text"
-                className="input-control"
-                placeholder="Dieta Pastosa, Zero Açúcar"
-                value={form.restricoes_texto}
-                onChange={(e) => atualizarCampo('restricoes_texto', e.target.value)}
-              />
-            </div>
-            <div className="input-group">
-              <label>Condições / Sintomas Frequentes (separados por vírgula)</label>
-              <input
-                type="text"
-                className="input-control"
-                placeholder="Hipertensão, Diabetes, Insônia"
-                value={form.sintomas_texto}
-                onChange={(e) => atualizarCampo('sintomas_texto', e.target.value)}
-              />
-            </div>
+          <div className="input-group">
+            <label>Problemas de Saúde Secundários (separados por vírgula)</label>
+            <input
+              type="text"
+              className="input-control"
+              placeholder="Diabetes, Insônia"
+              value={form.sintomas_texto}
+              onChange={(e) => atualizarCampo('sintomas_texto', e.target.value)}
+            />
           </div>
 
           <div className="input-group">
             <label>Medicamentos de Uso Contínuo (um por linha)</label>
             <textarea
               className="input-control"
-              rows="3"
+              rows={3}
               placeholder="Losartana (50mg) - 2x ao dia"
               value={form.medicacoes_texto}
               onChange={(e) => atualizarCampo('medicacoes_texto', e.target.value)}
@@ -395,10 +326,10 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
         </div>
 
         <div className="card">
-          <h3 className="card-title">4. Rotina Diária</h3>
+          <h3 className="card-title">4. Observações e Perfil</h3>
           <div className="grid-2">
             <div className="input-group">
-              <label>Alimentação</label>
+              <label>Temperamento / Comportamento</label>
               <input
                 type="text"
                 className="input-control"
@@ -407,30 +338,12 @@ const FormularioConteudo = ({ pacienteExistente, isEdicao }) => {
               />
             </div>
             <div className="input-group">
-              <label>Sono</label>
+              <label>Hobbies / Preferências</label>
               <input
                 type="text"
                 className="input-control"
                 value={form.rotina_sono}
                 onChange={(e) => atualizarCampo('rotina_sono', e.target.value)}
-              />
-            </div>
-            <div className="input-group">
-              <label>Higiene</label>
-              <input
-                type="text"
-                className="input-control"
-                value={form.rotina_higiene}
-                onChange={(e) => atualizarCampo('rotina_higiene', e.target.value)}
-              />
-            </div>
-            <div className="input-group">
-              <label>Mobilidade</label>
-              <input
-                type="text"
-                className="input-control"
-                value={form.rotina_mobilidade}
-                onChange={(e) => atualizarCampo('rotina_mobilidade', e.target.value)}
               />
             </div>
           </div>
