@@ -1,0 +1,64 @@
+:root {
+  --peach: #FFD3B6;
+  --peach-hover: #ffb299;
+  --mint: #A8E6CF;
+  --bg-light: #F3F4F6;
+  --text-main: #333333;
+  --text-muted: #777777;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-main);
+}
+
+/* Layout Principal e Sidebar */
+.app-layout { display: flex; min-height: 100vh; }
+.main-content { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.sidebar { width: 220px; background: #fff; box-shadow: 2px 0 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+.sidebar-logo { padding: 20px; font-size: 1.5rem; font-weight: bold; color: var(--text-main); text-align: center; border-bottom: 1px solid #eee; margin: 0; }
+.sidebar-nav { display: flex; flex-direction: column; padding-top: 10px; }
+.sidebar-link { padding: 15px 20px; text-decoration: none; color: var(--text-muted); font-size: 1.1rem; transition: 0.2s; }
+.sidebar-link.active { background-color: var(--mint); color: var(--text-main); font-weight: bold; border-right: 4px solid #7bcfae; }
+
+/* Cards e Grade */
+.card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+.card-title { font-size: 1.1rem; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; margin: 0 0 15px 0; color: var(--text-main); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+/* Botões e Inputs */
+.btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.btn-primary { background: linear-gradient(135deg, var(--peach), var(--peach-hover)); color: #4a4a4a; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 211, 182, 0.6); }
+.btn-outline { background: transparent; border: 2px solid var(--mint); color: var(--text-main); }
+.input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; width: 100%; }
+.input-group label { font-weight: bold; color: #555; }
+.input-control { padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; font-family: inherit; outline: none; }
+.input-control:focus { border-color: var(--mint); box-shadow: 0 0 5px rgba(168, 230, 207, 0.5); }
+
+/* Badges (Status) */
+.badge { padding: 4px 10px; border-radius: 15px; font-size: 0.85rem; font-weight: bold; display: inline-block; }
+.badge-ativo, .badge-Ministrado, .badge-Concluido { background: #e8f5e9; color: #2e7d32; }
+.badge-alergia { background: #ffeaa7; color: #d35400; }
+.badge-restricao, .badge-Recusado { background: #ffcccc; color: #c0392b; }
+.badge-Pendente { background: #f0f0f0; color: #555; }
+
+/* Feed (Ocorrências/Agenda) */
+.feed-item { background: #fff; padding: 15px; border-radius: 8px; border-left: 4px solid var(--mint); margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+.feed-header { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; font-weight: bold; }
+.page-header { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 20px; border-radius: 12px; }
+
+/* ---------------- TELA DE LOGIN ---------------- */
+.login-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: var(--bg-light); padding: 20px; }
+.login-box { display: flex; background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; width: 100%; max-width: 900px; min-height: 500px; }
+.login-carousel { flex: 1; position: relative; background-color: var(--mint); display: none; }
+@media (min-width: 768px) { .login-carousel { display: block; } }
+.carousel-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
+.carousel-image.active { opacity: 1; }
+.carousel-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: #fff; box-sizing: border-box; }
+.carousel-overlay h2 { margin: 0 0 10px 0; font-size: 2rem; }
+.carousel-overlay p { margin: 0; font-size: 1.1rem; opacity: 0.9; }
+.login-form-section { flex: 1; padding: 50px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
